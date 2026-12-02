@@ -4,7 +4,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-const HeroSlider = () => {
+const HeroSlider = ({ onOpenOnlineAdmission }) => {
     const notices = [
         { date: '15 Jul', text: 'Admissions open for the academic year 2026-27. Apply now!' },
         { date: '12 Jul', text: 'Parent-Teacher Meeting scheduled for next Saturday.' },
@@ -36,7 +36,16 @@ const HeroSlider = () => {
                             <h1 className="hero-title text-white">Empowering Minds,<br /> <span className="text-gradient">Shaping the Future</span></h1>
                             <p className="hero-subtitle text-white-50">Providing world-class education with a perfect blend of academics, sports, and co-curricular activities.</p>
                             <div className="hero-cta">
-                                <a href="#admission" className="btn btn-primary">Apply Now</a>
+                                <a
+                                    href="#online-admission"
+                                    className="btn btn-primary"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        onOpenOnlineAdmission?.();
+                                    }}
+                                >
+                                    Apply Online Now
+                                </a>
                                 <a href="#about" className="btn btn-secondary text-white" style={{ borderColor: 'rgba(255,255,255,0.5)' }}>Discover More</a>
                             </div>
                         </div>
@@ -85,12 +94,32 @@ const HeroSlider = () => {
                 </div>
                 <div className="notice-body">
                     <div className="notice-scroll-container">
-                        {[...notices, ...notices].map((notice, index) => (
-                            <div key={index} className="notice-item">
-                                <span className="notice-date">{notice.date}</span>
-                                <p className="notice-text">{notice.text}</p>
-                            </div>
-                        ))}
+                        {[...notices, ...notices].map((notice, index) => {
+                            const isAdmissionNotice = notice.text.toLowerCase().includes('admissions open');
+                            return (
+                                <div
+                                    key={index}
+                                    className={`notice-item ${isAdmissionNotice ? 'notice-item-action' : ''}`}
+                                    onClick={isAdmissionNotice ? () => onOpenOnlineAdmission?.() : undefined}
+                                    role={isAdmissionNotice ? 'button' : undefined}
+                                    tabIndex={isAdmissionNotice ? 0 : undefined}
+                                    onKeyDown={isAdmissionNotice ? (e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                            e.preventDefault();
+                                            onOpenOnlineAdmission?.();
+                                        }
+                                    } : undefined}
+                                >
+                                    <span className="notice-date">{notice.date}</span>
+                                    <p className="notice-text">
+                                        {notice.text}
+                                        {isAdmissionNotice && (
+                                            <span className="notice-cta-badge">Apply Online →</span>
+                                        )}
+                                    </p>
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
             </div>

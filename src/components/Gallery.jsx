@@ -36,14 +36,14 @@ const Gallery = () => {
                             style={{
                                 padding: '0.6rem 1.5rem',
                                 borderRadius: '50px',
-                                border: 'none',
+                                border: activeTab === tab ? '1px solid transparent' : '1px solid var(--clr-neutral-300)',
                                 cursor: 'pointer',
                                 fontWeight: '600',
                                 textTransform: 'capitalize',
                                 transition: 'all 0.3s ease',
-                                backgroundColor: activeTab === tab ? 'var(--clr-primary-500)' : 'var(--clr-neutral-200)',
+                                backgroundColor: activeTab === tab ? 'var(--clr-primary-500)' : '#ffffff',
                                 color: activeTab === tab ? 'white' : 'var(--clr-neutral-900)',
-                                boxShadow: activeTab === tab ? 'var(--shadow-md)' : 'none'
+                                boxShadow: activeTab === tab ? 'var(--shadow-md)' : 'var(--shadow-sm)'
                             }}
                         >
                             {tab}
@@ -52,7 +52,7 @@ const Gallery = () => {
                 </div>
 
                 {/* Image Grid */}
-                <div className="gallery-masonry" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
+                <div className="gallery-masonry" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))', gap: '1.5rem' }}>
                     {filteredImages.map((image, index) => (
                         <div key={image.id} className="gallery-item" data-aos="zoom-in" data-aos-delay={index * 50} style={{ position: 'relative', overflow: 'hidden', borderRadius: '1rem', height: '250px', cursor: 'pointer' }}>
                             <img 
